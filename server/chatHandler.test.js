@@ -7,8 +7,8 @@ import { AssistantError } from './errors.js'
 let server
 afterEach(() => new Promise((r) => { server.closeAllConnections(); server.close(r) }))
 
-const start = async (reply) => {
-  server = http.createServer(createChatHandler({ reply }))
+const start = async (reply, options) => {
+  server = http.createServer(createChatHandler({ reply, ...options }))
   await new Promise((r) => server.listen(0, '127.0.0.1', r))
   return `http://127.0.0.1:${server.address().port}`
 }
@@ -38,6 +38,13 @@ describe('chatHandler', () => {
     const url = await start(ok)
     for (let i = 0; i < 10; i++) await lines(await ask(url))
     expect(await lines(await ask(url))).toEqual([{ error: 'rate_limit' }])
+  })
+  it('за прокси считает лимит отдельно для каждого посетителя', async () => {
+    const url = await start(ok, { getIp: (req) => req.headers['x-real-ip'] })
+    const from = (ip) => ask(url, undefined, { headers: { 'Content-Type': 'application/json', 'x-real-ip': ip } }).then(lines)
+    for (let i = 0; i < 10; i++) await from('1.1.1.1')
+    expect(await from('1.1.1.1')).toEqual([{ error: 'rate_limit' }])
+    expect(await from('2.2.2.2')).toEqual([{ text: 'Ответ' }, { done: true }])
   })
   it('прерывает ответ, когда посетитель ушёл', async () => {
     let signal

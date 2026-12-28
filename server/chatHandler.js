@@ -44,7 +44,8 @@ function parseMessages(raw) {
 }
 
 // reply: (messages, signal) → асинхронный поток текста; ошибки с полем code.
-export function createChatHandler({ reply }) {
+// getIp: адрес посетителя для лимита; за прокси его сообщает заголовок.
+export function createChatHandler({ reply, getIp = (req) => req.socket.remoteAddress }) {
   const allow = createLimiter()
 
   return async (req, res) => {
@@ -73,7 +74,7 @@ export function createChatHandler({ reply }) {
     res.on('close', () => abort.abort()) // посетитель ушёл или очистил чат
 
     try {
-      if (!allow(req.socket.remoteAddress)) throw new AssistantError('rate_limit')
+      if (!allow(getIp(req))) throw new AssistantError('rate_limit')
       for await (const text of reply(messages, abort.signal)) {
         if (abort.signal.aborted) return
         write({ text })
