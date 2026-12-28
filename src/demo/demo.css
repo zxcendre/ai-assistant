@@ -1,0 +1,88 @@
+:root {
+  --shop-page: #edf1f8;
+  --shop-ink: #1c2233;
+  --shop-quiet: #566079;
+  --shop-line: #cbd4e4;
+  --shop-asphalt: #434a5a;
+  --shop-marking: #ffcb2e;
+  --shop-car: #7a72f0;
+  --shop-car-edge: #a9a4ff;
+}
+:root[data-theme='dark'] {
+  --shop-page: #171b28;
+  --shop-ink: #eaeef8;
+  --shop-quiet: #a2adc6;
+  --shop-line: #333b52;
+  --shop-asphalt: #2b3142;
+}
+
+body { margin: 0; background: var(--shop-page); }
+.shop { color: var(--shop-ink); font: 18px/1.5 'Sofia Sans Variable', system-ui, sans-serif; padding-bottom: 100px; }
+.shop *, .shop *::before { box-sizing: border-box; }
+.shop-width { width: min(1120px, 100%); margin-inline: auto; padding-inline: 24px; }
+.shop h1, .shop h2 { font-family: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif; font-weight: 800; line-height: .95; margin: 0; text-wrap: balance; }
+.shop p { margin: 0; max-width: 56ch; text-wrap: pretty; }
+.shop ul { list-style: none; margin: 0; padding: 0; }
+.shop a { color: inherit; text-underline-offset: 4px; }
+.shop :is(a, button):focus-visible { outline: 3px solid var(--shop-marking); outline-offset: 3px; }
+
+.shop-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 20px; }
+.shop-header strong { font: 800 32px/1 'Sofia Sans Extra Condensed Variable', sans-serif; }
+.shop-header a { text-decoration: none; white-space: nowrap; }
+.shop-header a:hover { text-decoration: underline; }
+.shop-header a span { color: var(--shop-quiet); }
+
+.shop-intro { display: grid; gap: 16px; padding-block: 40px 44px; }
+.shop-intro h1 { font-size: clamp(52px, 9vw, 108px); }
+.shop-intro p { color: var(--shop-quiet); font-size: 20px; }
+
+/* Полотно дороги: сверху и снизу краевая разметка */
+.shop-road { background: var(--shop-asphalt); color: #fff; border-block: 6px solid var(--shop-asphalt); box-shadow: inset 0 4px #ffffffb3, inset 0 -4px #ffffffb3; }
+.shop-road-inner { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 36px; }
+.car-map { position: relative; aspect-ratio: 600 / 360; }
+.car-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.car-map button { position: absolute; transform: translate(-50%, -50%); min-height: 40px; padding: 4px 12px; border: 0; border-radius: 6px; background: none; color: #fff; font: 600 18px/1.2 'Sofia Sans Variable', sans-serif; white-space: nowrap; cursor: pointer; }
+.car-map button:hover { background: rgb(255 255 255 / .14); }
+.car-map button[aria-pressed='true'] { background: var(--shop-marking); color: #1c2233; }
+.car-wheel { fill: #14171f; }
+.car-body { fill: var(--shop-car); stroke: var(--shop-car-edge); stroke-width: 2; }
+.car-glass { fill: #1f2540; }
+.car-line { fill: none; stroke: #4f47b8; stroke-width: 2; }
+.car-wiper { fill: none; stroke: #0c0e16; stroke-width: 4; stroke-linecap: round; }
+.car-light { fill: #fff6d6; }
+.car-stop { fill: #e5484d; }
+.car-spot line { stroke: #fff; stroke-width: 1.5; opacity: .55; }
+.car-spot circle { fill: #fff; stroke: #1c2233; stroke-width: 2; }
+.car-spot.is-on line { stroke: var(--shop-marking); stroke-width: 3; opacity: 1; }
+.car-spot.is-on circle { fill: var(--shop-marking); }
+
+.shop-spot { display: grid; gap: 14px; align-content: center; min-height: 300px; }
+.shop-spot h2 { font-size: 52px; }
+.shop-spot li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-block: 10px; border-top: 1px solid rgb(255 255 255 / .3); }
+.shop-spot b { font-size: 24px; white-space: nowrap; color: var(--shop-marking); }
+
+.shop-catalog { padding-block: 72px 56px; }
+.shop-catalog h2, .shop-workshop h2 { font-size: clamp(36px, 5vw, 56px); }
+.shop-catalog ul { margin-top: 20px; }
+.shop-catalog li { display: grid; grid-template-columns: 1fr 120px 110px; gap: 24px; align-items: baseline; padding-block: 14px; border-bottom: 1px solid var(--shop-line); }
+.shop-catalog b { font-size: 22px; text-align: right; white-space: nowrap; }
+.shop-stock { color: var(--shop-quiet); }
+
+.shop-workshop { display: grid; gap: 12px; justify-items: start; }
+.shop-workshop p { color: var(--shop-quiet); }
+.shop-workshop a { font: 800 clamp(40px, 7vw, 72px)/1.1 'Sofia Sans Extra Condensed Variable', sans-serif; white-space: nowrap; text-decoration-thickness: 3px; }
+.shop-footer { margin-top: 64px; color: var(--shop-quiet); font-size: 16px; }
+
+@media (max-width: 860px) {
+  .shop-road-inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .shop-spot { min-height: 270px; align-content: start; }
+}
+@media (max-width: 560px) {
+  .shop-width { padding-inline: 16px; }
+  .shop-header a span { display: none; }
+  .shop-road-inner { padding-inline: 0; padding-block: 24px; }
+  .shop-spot { padding-inline: 16px; }
+  .car-map button { padding-inline: 6px; font-size: 15px; }
+  .shop-catalog li { grid-template-columns: 1fr auto; gap: 2px 16px; }
+  .shop-name { grid-column: 1 / -1; }
+}
